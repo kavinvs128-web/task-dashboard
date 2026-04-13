@@ -1,10 +1,124 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+/* Global safe styles (NO @apply here yet) */
+:root {
+  color-scheme: dark;
+  font-family: system-ui, sans-serif;
+  background: radial-gradient(circle at top, rgba(96, 165, 250, 0.18), transparent 32%),
+    radial-gradient(circle at 80% 20%, rgba(236, 72, 153, 0.18), transparent 20%),
+    radial-gradient(circle at 20% 80%, rgba(34, 197, 94, 0.14), transparent 24%),
+    #07070c;
+  color: #f8fafc;
+}
 
 body {
+  min-height: 100vh;
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
+  background: transparent;
+  color: inherit;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+::selection {
+  background: rgba(59, 130, 246, 0.45);
+  color: white;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Colorful utility classes */
+.rainbow-panel {
+  background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 25%, #ec4899 50%, #f97316 75%, #facc15 100%);
+  background-size: 250% 250%;
+  border-radius: 1.75rem;
+  box-shadow: 0 24px 80px rgba(59, 130, 246, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: white;
+  animation: rainbowShift 10s ease infinite;
+}
+
+.neon-card {
+  background: rgba(15, 23, 42, 0.88);
+  border: 1px solid rgba(147, 197, 253, 0.22);
+  border-radius: 1.5rem;
+  box-shadow: 0 20px 45px rgba(59, 130, 246, 0.16), inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(18px);
+  transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+}
+
+.neon-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 28px 60px rgba(59, 130, 246, 0.24), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  border-color: rgba(96, 165, 250, 0.4);
+}
+
+.glow-text {
+  text-shadow: 0 0 24px rgba(59, 130, 246, 0.32), 0 0 40px rgba(168, 85, 247, 0.2);
+}
+
+.super-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.4rem 0.85rem;
+  border-radius: 9999px;
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: linear-gradient(120deg, rgba(14, 165, 233, 0.15), rgba(236, 72, 153, 0.15));
+  color: #f8fafc;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.super-badge::before {
+  content: '';
+  width: 0.45rem;
+  height: 0.45rem;
+  margin-right: 0.45rem;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #38bdf8, #f472b6);
+  box-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
+}
+
+.bounce-icon {
+  display: inline-block;
+  animation: floatBounce 2.2s ease-in-out infinite;
+}
+
+@keyframes rainbowShift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes floatBounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rainbow-panel,
+  .bounce-icon {
+    animation: none;
+  }
 }
